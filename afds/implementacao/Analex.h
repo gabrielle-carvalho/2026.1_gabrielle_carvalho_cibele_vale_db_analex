@@ -14,7 +14,7 @@ enum TOKEN_CAT {
 }; //Categorias de Token
 
 enum SINAIS {
-    ADICAO = 1, SUBTRACAO, MULTIPLIC, DIVISAO, 
+    ADICAO = 1, SUBTRACAO, MULTIPLIC, DIVISAO,
     AND, OR, NOT,
 
     IGUAL, DIFERENTE, MENOR_IGUAL, MENOR, MAIOR_IGUAL, MAIOR,
@@ -38,30 +38,21 @@ enum PALAVRAS_RES {
     PUTINT, PUTREAL, PUTCHAR
 };
 
-typedef 
+typedef
 
-    struct {  
-
-        enum TOKEN_CAT cat;    // deve receber uma das constantes de enum TOKEN_CAT 
-
-        union {     // parte variável do registro 
-
+    struct {
+        enum TOKEN_CAT cat;    // deve receber uma das constantes de enum TOKEN_CAT
+        union { // parte variável do registro
             int codigo;  // SN e PR (sinal e palavra reservada)
-
-            char lexema[TAM_MAX_LEXEMA];  // ID, CT_S (id, string) 
-
+            char lexema[TAM_MAX_LEXEMA];  // ID, CT_S (id, string)
             int valInt; // CT_I e CT_C (int e caracter)
-
             float valReal; // CT_R (real)
+        };
 
-        }; 
+    } TOKEN; // Tipo TOKEN
 
-    } TOKEN;    // Tipo TOKEN 
+#endif
 
- 
+/* Contador de linhas do código fonte */
 
-#endif 
-
-/* Contador de linhas do código fonte */ 
-
-extern int contLinha = 1;
+extern int contLinha;
