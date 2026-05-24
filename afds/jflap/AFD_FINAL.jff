@@ -95,7 +95,7 @@
 			<y>530.0</y>
 			<final/>
 		</state>
-		<state id="21" name="EXCLAMACAO">
+		<state id="21" name="NOT">
 			<x>1027.0</x>
 			<y>552.0</y>
 		</state>
@@ -222,101 +222,6 @@
 		</state>
 		<!--The list of transitions.-->
 		<transition>
-			<from>25</from>
-			<to>26</to>
-			<read>|</read>
-		</transition>
-		<transition>
-			<from>9</from>
-			<to>10</to>
-			<read>\</read>
-		</transition>
-		<transition>
-			<from>23</from>
-			<to>39</to>
-			<read>OUTRO*</read>
-		</transition>
-		<transition>
-			<from>0</from>
-			<to>30</to>
-			<read>)</read>
-		</transition>
-		<transition>
-			<from>21</from>
-			<to>41</to>
-			<read>OUTRO*</read>
-		</transition>
-		<transition>
-			<from>25</from>
-			<to>40</to>
-			<read>OUTRO*</read>
-		</transition>
-		<transition>
-			<from>23</from>
-			<to>24</to>
-			<read>&amp;</read>
-		</transition>
-		<transition>
-			<from>38</from>
-			<to>0</to>
-			<read>\n</read>
-		</transition>
-		<transition>
-			<from>10</from>
-			<to>11</to>
-			<read>n</read>
-		</transition>
-		<transition>
-			<from>0</from>
-			<to>35</to>
-			<read>}</read>
-		</transition>
-		<transition>
-			<from>0</from>
-			<to>0</to>
-			<read>Branco ou TAB</read>
-		</transition>
-		<transition>
-			<from>0</from>
-			<to>9</to>
-			<read>'</read>
-		</transition>
-		<transition>
-			<from>36</from>
-			<to>38</to>
-			<read>/</read>
-		</transition>
-		<transition>
-			<from>0</from>
-			<to>17</to>
-			<read>&lt;</read>
-		</transition>
-		<transition>
-			<from>0</from>
-			<to>36</to>
-			<read>/</read>
-		</transition>
-		<transition>
-			<from>17</from>
-			<to>43</to>
-			<read>OUTRO*</read>
-		</transition>
-		<transition>
-			<from>19</from>
-			<to>20</to>
-			<read>=</read>
-		</transition>
-		<transition>
-			<from>0</from>
-			<to>29</to>
-			<read>*</read>
-		</transition>
-		<transition>
-			<from>1</from>
-			<to>1</to>
-			<read>letra</read>
-		</transition>
-		<transition>
 			<from>0</from>
 			<to>32</to>
 			<read>]</read>
@@ -328,18 +233,83 @@
 		</transition>
 		<transition>
 			<from>0</from>
-			<to>0</to>
-			<read>Enter</read>
+			<to>3</to>
+			<read>digito</read>
 		</transition>
 		<transition>
-			<from>0</from>
-			<to>6</to>
-			<read>"</read>
+			<from>9</from>
+			<to>13</to>
+			<read>ch</read>
+		</transition>
+		<transition>
+			<from>15</from>
+			<to>44</to>
+			<read>OUTRO*</read>
+		</transition>
+		<transition>
+			<from>10</from>
+			<to>11</to>
+			<read>n</read>
 		</transition>
 		<transition>
 			<from>2</from>
 			<to>1</to>
 			<read>letra</read>
+		</transition>
+		<transition>
+			<from>0</from>
+			<to>30</to>
+			<read>)</read>
+		</transition>
+		<transition>
+			<from>0</from>
+			<to>1</to>
+			<read>letra</read>
+		</transition>
+		<transition>
+			<from>0</from>
+			<to>31</to>
+			<read>(</read>
+		</transition>
+		<transition>
+			<from>13</from>
+			<to>14</to>
+			<read>'</read>
+		</transition>
+		<transition>
+			<from>0</from>
+			<to>0</to>
+			<read>Branco ou TAB</read>
+		</transition>
+		<transition>
+			<from>4</from>
+			<to>5</to>
+			<read>digito</read>
+		</transition>
+		<transition>
+			<from>17</from>
+			<to>18</to>
+			<read>=</read>
+		</transition>
+		<transition>
+			<from>36</from>
+			<to>37</to>
+			<read>OUTRO*</read>
+		</transition>
+		<transition>
+			<from>3</from>
+			<to>4</to>
+			<read>.</read>
+		</transition>
+		<transition>
+			<from>0</from>
+			<to>19</to>
+			<read>&gt;</read>
+		</transition>
+		<transition>
+			<from>11</from>
+			<to>12</to>
+			<read>'</read>
 		</transition>
 		<transition>
 			<from>0</from>
@@ -348,13 +318,83 @@
 		</transition>
 		<transition>
 			<from>0</from>
-			<to>25</to>
-			<read>|</read>
+			<to>28</to>
+			<read>+</read>
 		</transition>
 		<transition>
-			<from>9</from>
-			<to>13</to>
-			<read>ch</read>
+			<from>1</from>
+			<to>1</to>
+			<read>letra</read>
+		</transition>
+		<transition>
+			<from>0</from>
+			<to>34</to>
+			<read>{</read>
+		</transition>
+		<transition>
+			<from>21</from>
+			<to>22</to>
+			<read>=</read>
+		</transition>
+		<transition>
+			<from>0</from>
+			<to>29</to>
+			<read>*</read>
+		</transition>
+		<transition>
+			<from>36</from>
+			<to>38</to>
+			<read>/</read>
+		</transition>
+		<transition>
+			<from>25</from>
+			<to>40</to>
+			<read>OUTRO*</read>
+		</transition>
+		<transition>
+			<from>0</from>
+			<to>15</to>
+			<read>=</read>
+		</transition>
+		<transition>
+			<from>0</from>
+			<to>0</to>
+			<read>Enter</read>
+		</transition>
+		<transition>
+			<from>19</from>
+			<to>20</to>
+			<read>=</read>
+		</transition>
+		<transition>
+			<from>15</from>
+			<to>16</to>
+			<read>=</read>
+		</transition>
+		<transition>
+			<from>0</from>
+			<to>2</to>
+			<read>_</read>
+		</transition>
+		<transition>
+			<from>0</from>
+			<to>6</to>
+			<read>"</read>
+		</transition>
+		<transition>
+			<from>3</from>
+			<to>45</to>
+			<read>OUTRO*</read>
+		</transition>
+		<transition>
+			<from>17</from>
+			<to>43</to>
+			<read>OUTRO*</read>
+		</transition>
+		<transition>
+			<from>0</from>
+			<to>35</to>
+			<read>}</read>
 		</transition>
 		<transition>
 			<from>38</from>
@@ -362,19 +402,9 @@
 			<read>OUTRO* exceto /n</read>
 		</transition>
 		<transition>
-			<from>0</from>
-			<to>28</to>
-			<read>+</read>
-		</transition>
-		<transition>
-			<from>0</from>
-			<to>19</to>
-			<read>&gt;</read>
-		</transition>
-		<transition>
-			<from>19</from>
-			<to>42</to>
-			<read>OUTRO*</read>
+			<from>9</from>
+			<to>10</to>
+			<read>\</read>
 		</transition>
 		<transition>
 			<from>10</from>
@@ -383,28 +413,18 @@
 		</transition>
 		<transition>
 			<from>0</from>
-			<to>1</to>
-			<read>letra</read>
-		</transition>
-		<transition>
-			<from>6</from>
-			<to>7</to>
-			<read>ch</read>
+			<to>33</to>
+			<read>[</read>
 		</transition>
 		<transition>
 			<from>0</from>
-			<to>2</to>
-			<read>_</read>
+			<to>36</to>
+			<read>/</read>
 		</transition>
 		<transition>
-			<from>17</from>
-			<to>18</to>
-			<read>=</read>
-		</transition>
-		<transition>
-			<from>4</from>
-			<to>5</to>
-			<read>digito</read>
+			<from>0</from>
+			<to>17</to>
+			<read>&lt;</read>
 		</transition>
 		<transition>
 			<from>1</from>
@@ -417,24 +437,9 @@
 			<read>_</read>
 		</transition>
 		<transition>
-			<from>15</from>
-			<to>16</to>
-			<read>=</read>
-		</transition>
-		<transition>
-			<from>0</from>
-			<to>15</to>
-			<read>=</read>
-		</transition>
-		<transition>
-			<from>7</from>
-			<to>8</to>
-			<read>"</read>
-		</transition>
-		<transition>
-			<from>0</from>
-			<to>34</to>
-			<read>{</read>
+			<from>6</from>
+			<to>7</to>
+			<read>ch</read>
 		</transition>
 		<transition>
 			<from>7</from>
@@ -442,18 +447,43 @@
 			<read>ch</read>
 		</transition>
 		<transition>
+			<from>25</from>
+			<to>26</to>
+			<read>|</read>
+		</transition>
+		<transition>
+			<from>0</from>
+			<to>25</to>
+			<read>|</read>
+		</transition>
+		<transition>
+			<from>38</from>
+			<to>0</to>
+			<read>\n</read>
+		</transition>
+		<transition>
+			<from>21</from>
+			<to>41</to>
+			<read>OUTRO*</read>
+		</transition>
+		<transition>
 			<from>0</from>
 			<to>21</to>
 			<read>!</read>
 		</transition>
 		<transition>
-			<from>36</from>
-			<to>37</to>
+			<from>19</from>
+			<to>42</to>
 			<read>OUTRO*</read>
 		</transition>
 		<transition>
-			<from>11</from>
-			<to>12</to>
+			<from>23</from>
+			<to>24</to>
+			<read>&amp;</read>
+		</transition>
+		<transition>
+			<from>0</from>
+			<to>9</to>
 			<read>'</read>
 		</transition>
 		<transition>
@@ -462,39 +492,14 @@
 			<read>OUTRO*</read>
 		</transition>
 		<transition>
-			<from>0</from>
-			<to>31</to>
-			<read>(</read>
-		</transition>
-		<transition>
-			<from>3</from>
-			<to>4</to>
-			<read>.</read>
-		</transition>
-		<transition>
-			<from>13</from>
-			<to>14</to>
-			<read>'</read>
-		</transition>
-		<transition>
-			<from>21</from>
-			<to>22</to>
-			<read>=</read>
-		</transition>
-		<transition>
-			<from>15</from>
-			<to>44</to>
+			<from>23</from>
+			<to>39</to>
 			<read>OUTRO*</read>
 		</transition>
 		<transition>
-			<from>3</from>
-			<to>45</to>
-			<read>OUTRO*</read>
-		</transition>
-		<transition>
-			<from>0</from>
-			<to>33</to>
-			<read>[</read>
+			<from>7</from>
+			<to>8</to>
+			<read>"</read>
 		</transition>
 		<transition>
 			<from>1</from>
@@ -509,11 +514,6 @@
 		<transition>
 			<from>5</from>
 			<to>5</to>
-			<read>digito</read>
-		</transition>
-		<transition>
-			<from>0</from>
-			<to>3</to>
 			<read>digito</read>
 		</transition>
 	</automaton>
