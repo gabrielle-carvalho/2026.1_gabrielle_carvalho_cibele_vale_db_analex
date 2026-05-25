@@ -11,7 +11,9 @@ m395_a93939 id_com_sublinhado variavel123
 
 == != <= < >= > = !
 
-&& || :: &
+
+&& || :: & |
+
 
 "isso e uma string de teste"
 'A' '7' '$'

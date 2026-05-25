@@ -193,10 +193,10 @@ TOKEN AnaLex(FILE *fd) {
             case '|':
                 c = fgetc(fd);
                 if (c == '|') {
-                    t.cat = SN; t.codigo = OR;
+                    t.cat = SN; t.codigo = OR_LOG; 
                 } else {
                     ungetc(c, fd);
-                    error("Caractere inválido: esperado '|' após '|'");
+                    t.cat = SN; t.codigo = OR_BIT; 
                 }
                 return t;
 
