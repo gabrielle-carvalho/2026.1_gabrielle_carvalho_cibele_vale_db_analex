@@ -20,3 +20,6 @@ m395_a93939 id_com_sublinhado variavel123
 
 // Isto e um comentario que deve ser ignorado
 main + 10
+
+// testando caracteres invalidos
+% ; # º ~
