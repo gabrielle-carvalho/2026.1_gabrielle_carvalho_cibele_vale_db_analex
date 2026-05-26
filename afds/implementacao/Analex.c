@@ -183,20 +183,20 @@ TOKEN AnaLex(FILE *fd) {
             case '&':
                 c = fgetc(fd);
                 if (c == '&') {
-                    t.cat = SN; t.codigo = AND;
+                    t.cat = SN; t.codigo = AND; //caso o operador seja duplo (&&)
                 } else {
                     ungetc(c, fd);
-                    t.cat = SN; t.codigo = REF;
+                    t.cat = SN; t.codigo = REF; //caso o operador seja bitwise (&), que também é usado para referência
                 }
                 return t;
 
             case '|':
                 c = fgetc(fd);
                 if (c == '|') {
-                    t.cat = SN; t.codigo = OR;
+                    t.cat = SN; t.codigo = OR_LOG; //caso o operador seja duplo (||)
                 } else {
                     ungetc(c, fd);
-                    error("Caractere inválido: esperado '|' após '|'");
+                    t.cat = SN; t.codigo = OR_BIT; //caso o operador seja bitwise (|)
                 }
                 return t;
 
