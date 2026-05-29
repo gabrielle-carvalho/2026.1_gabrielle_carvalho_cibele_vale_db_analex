@@ -246,7 +246,7 @@ int main() {
     FILE *fd;
     TOKEN tk;
 
-    if ((fd = fopen("expressao.dat", "r")) == NULL)
+    if ((fd = fopen("exemplo1.dat", "r")) == NULL)
         error("Arquivo de entrada nao encontrado");
 
     printf("LINHA %d: ", contLinha);
