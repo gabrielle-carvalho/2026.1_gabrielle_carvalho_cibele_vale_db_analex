@@ -1,0 +1,25 @@
+block main with do while endwhile if elseif else endif
+varying from to downto for times goback
+getint getreal getchar putint putreal putchar
+
+m395_a93939 id_com_sublinhado variavel123
+
+12345 0 999
+3.14 0.5 100.0
+
++ - * / ( ) [ ] { } ,
+
+== != <= < >= > = !
+
+
+&& || :: & |
+
+
+"isso e uma string de teste"
+'A' '7' '$'
+
+// Isto e um comentario que deve ser ignorado
+main + 10
+
+// testando caracteres invalidos
+% ; # º ~
