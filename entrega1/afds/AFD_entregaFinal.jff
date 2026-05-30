@@ -50,12 +50,12 @@
 			<y>192.0</y>
 		</state>
 		<state id="11" name="q15">
-			<x>1399.0</x>
-			<y>192.0</y>
+			<x>1404.0</x>
+			<y>190.0</y>
 		</state>
 		<state id="12" name="q16">
-			<x>1515.0</x>
-			<y>189.0</y>
+			<x>1525.0</x>
+			<y>187.0</y>
 			<final/>
 		</state>
 		<state id="13" name="q12">
@@ -68,145 +68,140 @@
 			<final/>
 		</state>
 		<state id="15" name="q17">
-			<x>1039.0</x>
-			<y>319.0</y>
+			<x>1062.0</x>
+			<y>317.0</y>
 		</state>
 		<state id="16" name="q18">
-			<x>1281.0</x>
-			<y>316.0</y>
+			<x>1210.0</x>
+			<y>309.0</y>
 			<final/>
 		</state>
 		<state id="17" name="q20">
-			<x>1034.0</x>
-			<y>385.0</y>
+			<x>1057.0</x>
+			<y>389.0</y>
 		</state>
 		<state id="18" name="q21">
-			<x>1273.0</x>
-			<y>427.0</y>
+			<x>1207.0</x>
+			<y>414.0</y>
 			<final/>
 		</state>
 		<state id="19" name="q23">
-			<x>1022.0</x>
-			<y>467.0</y>
+			<x>1058.0</x>
+			<y>461.0</y>
 		</state>
 		<state id="20" name="q24">
-			<x>1237.0</x>
-			<y>530.0</y>
+			<x>1187.0</x>
+			<y>508.0</y>
 			<final/>
 		</state>
 		<state id="21" name="q26">
-			<x>994.0</x>
-			<y>537.0</y>
+			<x>1012.0</x>
+			<y>545.0</y>
 		</state>
 		<state id="22" name="q27">
-			<x>1179.0</x>
-			<y>623.0</y>
+			<x>1148.0</x>
+			<y>609.0</y>
 			<final/>
 		</state>
 		<state id="23" name="q29">
-			<x>941.0</x>
-			<y>598.0</y>
+			<x>967.0</x>
+			<y>617.0</y>
 		</state>
 		<state id="24" name="q30">
-			<x>1089.0</x>
-			<y>714.0</y>
+			<x>1096.0</x>
+			<y>697.0</y>
 			<final/>
 		</state>
 		<state id="25" name="q32">
-			<x>869.0</x>
-			<y>663.0</y>
+			<x>917.0</x>
+			<y>681.0</y>
 		</state>
 		<state id="26" name="q33">
-			<x>944.0</x>
-			<y>778.0</y>
+			<x>1000.0</x>
+			<y>767.0</y>
 			<final/>
 		</state>
-		<state id="27" name="q35">
-			<x>752.0</x>
-			<y>698.0</y>
+		<state id="27" name="q34">
+			<x>878.0</x>
+			<y>740.0</y>
 			<final/>
 		</state>
-		<state id="28" name="q36">
-			<x>719.0</x>
-			<y>777.0</y>
+		<state id="28" name="q35">
+			<x>776.0</x>
+			<y>705.0</y>
 			<final/>
 		</state>
-		<state id="29" name="q37">
-			<x>632.0</x>
-			<y>751.0</y>
+		<state id="29" name="q36">
+			<x>730.0</x>
+			<y>770.0</y>
 			<final/>
 		</state>
-		<state id="30" name="q38">
-			<x>561.0</x>
-			<y>737.0</y>
+		<state id="30" name="q37">
+			<x>636.0</x>
+			<y>722.0</y>
 			<final/>
 		</state>
-		<state id="31" name="q39">
-			<x>497.0</x>
-			<y>791.0</y>
+		<state id="31" name="q38">
+			<x>593.0</x>
+			<y>794.0</y>
 			<final/>
 		</state>
-		<state id="32" name="q40">
-			<x>440.0</x>
+		<state id="32" name="q39">
+			<x>515.0</x>
+			<y>743.0</y>
+			<final/>
+		</state>
+		<state id="33" name="q40">
+			<x>445.0</x>
+			<y>802.0</y>
+			<final/>
+		</state>
+		<state id="34" name="q42">
+			<x>301.0</x>
+			<y>790.0</y>
+			<final/>
+		</state>
+		<state id="35" name="q41">
+			<x>389.0</x>
 			<y>739.0</y>
 			<final/>
 		</state>
-		<state id="33" name="q41">
-			<x>359.0</x>
-			<y>774.0</y>
+		<state id="36" name="q44">
+			<x>244.0</x>
+			<y>632.0</y>
+		</state>
+		<state id="37" name="q45">
+			<x>174.0</x>
+			<y>763.0</y>
 			<final/>
 		</state>
-		<state id="34" name="q43">
-			<x>204.0</x>
-			<y>720.0</y>
-			<final/>
-		</state>
-		<state id="35" name="q42">
-			<x>300.0</x>
-			<y>694.0</y>
-			<final/>
-		</state>
-		<state id="36" name="q45">
-			<x>226.0</x>
-			<y>474.0</y>
-		</state>
-		<state id="37" name="q46">
-			<x>82.0</x>
-			<y>635.0</y>
-			<final/>
-		</state>
-		<state id="38" name="q47">
-			<x>58.0</x>
-			<y>550.0</y>
+		<state id="38" name="q46">
+			<x>141.0</x>
+			<y>555.0</y>
 		</state>
 		<state id="39" name="q31">
-			<x>1020.0</x>
-			<y>747.0</y>
-			<final/>
-		</state>
-		<state id="40" name="q34">
-			<x>854.0</x>
-			<y>805.0</y>
+			<x>1049.0</x>
+			<y>742.0</y>
 			<final/>
 		</state>
 		<state id="41" name="q28">
-			<x>1146.0</x>
-			<y>679.0</y>
+			<x>1119.0</x>
+			<y>654.0</y>
 			<final/>
 		</state>
 		<state id="42" name="q25">
-			<x>1218.0</x>
-			<y>580.0</y>
+			<x>1168.0</x>
+			<y>559.0</y>
 			<final/>
 		</state>
 		<state id="43" name="q22">
-			<x>1262.0</x>
-			<y>480.0</y>
+			<x>1201.0</x>
+			<y>463.0</y>
 			<final/>
 		</state>
 		<state id="44" name="q19">
-			<x>1275.0</x>
-			<y>374.0</y>
+			<x>1210.0</x>
+			<y>361.0</y>
 			<final/>
 		</state>
 		<state id="45" name="q4">
@@ -219,96 +214,26 @@
 			<y>58.0</y>
 			<final/>
 		</state>
-		<state id="47" name="q44">
-			<x>112.0</x>
-			<y>705.0</y>
+		<state id="47" name="q43">
+			<x>271.0</x>
+			<y>720.0</y>
 			<final/>
 		</state>
 		<!--The list of transitions.-->
 		<transition>
-			<from>0</from>
-			<to>21</to>
-			<read>!</read>
-		</transition>
-		<transition>
-			<from>21</from>
-			<to>41</to>
-			<read>OUTRO*</read>
-		</transition>
-		<transition>
 			<from>9</from>
-			<to>10</to>
-			<read>\</read>
+			<to>13</to>
+			<read>ch</read>
 		</transition>
 		<transition>
-			<from>23</from>
-			<to>24</to>
-			<read>&amp;</read>
-		</transition>
-		<transition>
-			<from>0</from>
-			<to>15</to>
-			<read>=</read>
-		</transition>
-		<transition>
-			<from>0</from>
-			<to>32</to>
-			<read>]</read>
-		</transition>
-		<transition>
-			<from>25</from>
-			<to>26</to>
-			<read>|</read>
-		</transition>
-		<transition>
-			<from>38</from>
-			<to>0</to>
-			<read>Enter</read>
-		</transition>
-		<transition>
-			<from>4</from>
-			<to>5</to>
-			<read>digito</read>
-		</transition>
-		<transition>
-			<from>19</from>
-			<to>20</to>
-			<read>=</read>
-		</transition>
-		<transition>
-			<from>0</from>
-			<to>19</to>
-			<read>&gt;</read>
-		</transition>
-		<transition>
-			<from>0</from>
-			<to>0</to>
-			<read>Branco ou TAB</read>
-		</transition>
-		<transition>
-			<from>2</from>
-			<to>1</to>
-			<read>letra</read>
-		</transition>
-		<transition>
-			<from>23</from>
-			<to>39</to>
+			<from>17</from>
+			<to>43</to>
 			<read>OUTRO*</read>
 		</transition>
 		<transition>
-			<from>0</from>
-			<to>34</to>
-			<read>{</read>
-		</transition>
-		<transition>
-			<from>11</from>
-			<to>12</to>
-			<read>'</read>
-		</transition>
-		<transition>
-			<from>19</from>
-			<to>42</to>
-			<read>OUTRO*</read>
+			<from>10</from>
+			<to>11</to>
+			<read>n</read>
 		</transition>
 		<transition>
 			<from>0</from>
@@ -317,68 +242,13 @@
 		</transition>
 		<transition>
 			<from>0</from>
-			<to>35</to>
-			<read>}</read>
-		</transition>
-		<transition>
-			<from>0</from>
-			<to>28</to>
-			<read>+</read>
-		</transition>
-		<transition>
-			<from>1</from>
-			<to>1</to>
-			<read>letra</read>
-		</transition>
-		<transition>
-			<from>0</from>
-			<to>9</to>
-			<read>'</read>
-		</transition>
-		<transition>
-			<from>9</from>
-			<to>13</to>
-			<read>ch</read>
-		</transition>
-		<transition>
-			<from>0</from>
-			<to>1</to>
-			<read>letra</read>
-		</transition>
-		<transition>
-			<from>10</from>
-			<to>11</to>
-			<read>0</read>
-		</transition>
-		<transition>
-			<from>25</from>
-			<to>40</to>
-			<read>OUTRO*</read>
+			<to>19</to>
+			<read>&gt;</read>
 		</transition>
 		<transition>
 			<from>3</from>
 			<to>4</to>
 			<read>.</read>
-		</transition>
-		<transition>
-			<from>17</from>
-			<to>43</to>
-			<read>OUTRO*</read>
-		</transition>
-		<transition>
-			<from>13</from>
-			<to>14</to>
-			<read>'</read>
-		</transition>
-		<transition>
-			<from>0</from>
-			<to>30</to>
-			<read>)</read>
-		</transition>
-		<transition>
-			<from>0</from>
-			<to>0</to>
-			<read>Enter</read>
 		</transition>
 		<transition>
 			<from>17</from>
@@ -392,33 +262,53 @@
 		</transition>
 		<transition>
 			<from>0</from>
-			<to>31</to>
-			<read>(</read>
+			<to>21</to>
+			<read>!</read>
 		</transition>
 		<transition>
-			<from>38</from>
-			<to>38</to>
-			<read>OUTRO* exceto /n</read>
+			<from>23</from>
+			<to>24</to>
+			<read>&amp;</read>
 		</transition>
 		<transition>
-			<from>5</from>
-			<to>46</to>
-			<read>OUTRO*</read>
-		</transition>
-		<transition>
-			<from>0</from>
-			<to>17</to>
-			<read>&lt;</read>
+			<from>7</from>
+			<to>8</to>
+			<read>"</read>
 		</transition>
 		<transition>
 			<from>0</from>
-			<to>36</to>
-			<read>/</read>
+			<to>1</to>
+			<read>letra</read>
 		</transition>
 		<transition>
-			<from>15</from>
-			<to>16</to>
+			<from>9</from>
+			<to>10</to>
+			<read>\</read>
+		</transition>
+		<transition>
+			<from>0</from>
+			<to>0</to>
+			<read>Branco ou TAB</read>
+		</transition>
+		<transition>
+			<from>25</from>
+			<to>26</to>
+			<read>|</read>
+		</transition>
+		<transition>
+			<from>19</from>
+			<to>20</to>
 			<read>=</read>
+		</transition>
+		<transition>
+			<from>1</from>
+			<to>1</to>
+			<read>letra</read>
+		</transition>
+		<transition>
+			<from>0</from>
+			<to>23</to>
+			<read>&amp;</read>
 		</transition>
 		<transition>
 			<from>0</from>
@@ -426,9 +316,99 @@
 			<read>,</read>
 		</transition>
 		<transition>
-			<from>6</from>
-			<to>7</to>
-			<read>ch</read>
+			<from>11</from>
+			<to>12</to>
+			<read>'</read>
+		</transition>
+		<transition>
+			<from>0</from>
+			<to>31</to>
+			<read>(</read>
+		</transition>
+		<transition>
+			<from>2</from>
+			<to>1</to>
+			<read>letra</read>
+		</transition>
+		<transition>
+			<from>0</from>
+			<to>35</to>
+			<read>}</read>
+		</transition>
+		<transition>
+			<from>3</from>
+			<to>45</to>
+			<read>OUTRO*</read>
+		</transition>
+		<transition>
+			<from>0</from>
+			<to>27</to>
+			<read>-</read>
+		</transition>
+		<transition>
+			<from>0</from>
+			<to>36</to>
+			<read>/</read>
+		</transition>
+		<transition>
+			<from>36</from>
+			<to>38</to>
+			<read>/</read>
+		</transition>
+		<transition>
+			<from>0</from>
+			<to>0</to>
+			<read>Enter</read>
+		</transition>
+		<transition>
+			<from>38</from>
+			<to>0</to>
+			<read>Enter</read>
+		</transition>
+		<transition>
+			<from>4</from>
+			<to>5</to>
+			<read>digito</read>
+		</transition>
+		<transition>
+			<from>21</from>
+			<to>41</to>
+			<read>OUTRO*</read>
+		</transition>
+		<transition>
+			<from>0</from>
+			<to>3</to>
+			<read>digito</read>
+		</transition>
+		<transition>
+			<from>23</from>
+			<to>39</to>
+			<read>OUTRO*</read>
+		</transition>
+		<transition>
+			<from>19</from>
+			<to>42</to>
+			<read>OUTRO*</read>
+		</transition>
+		<transition>
+			<from>38</from>
+			<to>38</to>
+			<read>OUTRO* exceto /n</read>
+		</transition>
+		<transition>
+			<from>13</from>
+			<to>14</to>
+			<read>'</read>
+		</transition>
+		<transition>
+			<from>0</from>
+			<to>28</to>
+			<read>+</read>
+		</transition>
+		<transition>
+			<from>0</from>
+			<to>30</to>
+			<read>)</read>
 		</transition>
 		<transition>
 			<from>36</from>
@@ -436,9 +416,29 @@
 			<read>OUTRO*</read>
 		</transition>
 		<transition>
-			<from>3</from>
-			<to>45</to>
-			<read>OUTRO*</read>
+			<from>0</from>
+			<to>34</to>
+			<read>{</read>
+		</transition>
+		<transition>
+			<from>15</from>
+			<to>16</to>
+			<read>=</read>
+		</transition>
+		<transition>
+			<from>10</from>
+			<to>11</to>
+			<read>0</read>
+		</transition>
+		<transition>
+			<from>0</from>
+			<to>29</to>
+			<read>*</read>
+		</transition>
+		<transition>
+			<from>38</from>
+			<to>0</to>
+			<read>EOF</read>
 		</transition>
 		<transition>
 			<from>2</from>
@@ -451,7 +451,27 @@
 			<read>_</read>
 		</transition>
 		<transition>
+			<from>0</from>
+			<to>2</to>
+			<read>_</read>
+		</transition>
+		<transition>
+			<from>0</from>
+			<to>17</to>
+			<read>&lt;</read>
+		</transition>
+		<transition>
 			<from>7</from>
+			<to>7</to>
+			<read>ch</read>
+		</transition>
+		<transition>
+			<from>5</from>
+			<to>46</to>
+			<read>OUTRO*</read>
+		</transition>
+		<transition>
+			<from>6</from>
 			<to>7</to>
 			<read>ch</read>
 		</transition>
@@ -462,13 +482,8 @@
 		</transition>
 		<transition>
 			<from>0</from>
-			<to>23</to>
-			<read>&amp;</read>
-		</transition>
-		<transition>
-			<from>38</from>
-			<to>0</to>
-			<read>EOF</read>
+			<to>6</to>
+			<read>"</read>
 		</transition>
 		<transition>
 			<from>15</from>
@@ -477,43 +492,18 @@
 		</transition>
 		<transition>
 			<from>0</from>
-			<to>2</to>
-			<read>_</read>
-		</transition>
-		<transition>
-			<from>7</from>
-			<to>8</to>
-			<read>"</read>
-		</transition>
-		<transition>
-			<from>10</from>
-			<to>11</to>
-			<read>n</read>
+			<to>32</to>
+			<read>]</read>
 		</transition>
 		<transition>
 			<from>0</from>
-			<to>27</to>
-			<read>-</read>
-		</transition>
-		<transition>
-			<from>36</from>
-			<to>38</to>
-			<read>/</read>
+			<to>9</to>
+			<read>'</read>
 		</transition>
 		<transition>
 			<from>0</from>
-			<to>6</to>
-			<read>"</read>
-		</transition>
-		<transition>
-			<from>0</from>
-			<to>3</to>
-			<read>digito</read>
-		</transition>
-		<transition>
-			<from>0</from>
-			<to>29</to>
-			<read>*</read>
+			<to>15</to>
+			<read>=</read>
 		</transition>
 		<transition>
 			<from>5</from>
@@ -533,152 +523,147 @@
 		<note>
 			<text>ID</text>
 			<x>599.0</x>
-			<y>27.0</y>
+			<y>33.0</y>
 		</note>
 		<note>
 			<text>CT_I</text>
 			<x>1060.0</x>
-			<y>117.0</y>
+			<y>123.0</y>
 		</note>
 		<note>
 			<text>CT_R</text>
 			<x>1311.0</x>
-			<y>41.0</y>
+			<y>47.0</y>
 		</note>
 		<note>
 			<text>ADICAO</text>
-			<x>707.0</x>
-			<y>806.0</y>
+			<x>768.0</x>
+			<y>738.0</y>
 		</note>
 		<note>
 			<text>SUBTRACAO</text>
-			<x>734.0</x>
-			<y>724.0</y>
+			<x>850.0</x>
+			<y>776.0</y>
 		</note>
 		<note>
 			<text>MULTIPLIC</text>
-			<x>610.0</x>
-			<y>785.0</y>
+			<x>715.0</x>
+			<y>802.0</y>
 		</note>
 		<note>
 			<text>DIVISAO</text>
-			<x>24.0</x>
-			<y>660.0</y>
+			<x>129.0</x>
+			<y>799.0</y>
 		</note>
 		<note>
 			<text>ATRIB</text>
-			<x>1306.0</x>
-			<y>366.0</y>
+			<x>1247.0</x>
+			<y>357.0</y>
 		</note>
 		<note>
 			<text>IGUAL</text>
-			<x>1314.0</x>
-			<y>309.0</y>
+			<x>1242.0</x>
+			<y>303.0</y>
 		</note>
 		<note>
 			<text>MENOR_IGUAL</text>
-			<x>1307.0</x>
-			<y>419.0</y>
+			<x>1233.0</x>
+			<y>408.0</y>
 		</note>
 		<note>
 			<text>MAIOR_IGUAL</text>
-			<x>1268.0</x>
-			<y>527.0</y>
+			<x>1219.0</x>
+			<y>508.0</y>
 		</note>
 		<note>
 			<text>MENOR</text>
-			<x>1303.0</x>
-			<y>474.0</y>
+			<x>1241.0</x>
+			<y>464.0</y>
 		</note>
 		<note>
 			<text>MAIOR</text>
-			<x>1254.0</x>
-			<y>575.0</y>
+			<x>1199.0</x>
+			<y>558.0</y>
 		</note>
 		<note>
 			<text>DIFERENTE</text>
-			<x>1225.0</x>
-			<y>625.0</y>
+			<x>1179.0</x>
+			<y>607.0</y>
 		</note>
 		<note>
 			<text>ABRE_PAR</text>
-			<x>471.0</x>
-			<y>820.0</y>
+			<x>563.0</x>
+			<y>826.0</y>
 		</note>
 		<note>
 			<text>FECHA_PAR</text>
-			<x>531.0</x>
-			<y>764.0</y>
+			<x>610.0</x>
+			<y>757.0</y>
 		</note>
 		<note>
 			<text>ABRE_COL</text>
-			<x>327.0</x>
-			<y>803.0</y>
+			<x>417.0</x>
+			<y>835.0</y>
 		</note>
 		<note>
 			<text>FECHA_COL</text>
-			<x>405.0</x>
-			<y>766.0</y>
+			<x>480.0</x>
+			<y>777.0</y>
 		</note>
 		<note>
 			<text>ABRE_CHAV</text>
-			<x>258.0</x>
-			<y>721.0</y>
+			<x>336.0</x>
+			<y>780.0</y>
 		</note>
 		<note>
 			<text>FECHA_CHAV</text>
-			<x>160.0</x>
-			<y>749.0</y>
+			<x>262.0</x>
+			<y>823.0</y>
 		</note>
 		<note>
 			<text>OR_LOG</text>
-			<x>947.0</x>
-			<y>804.0</y>
+			<x>975.0</x>
+			<y>797.0</y>
 		</note>
 		<note>
 			<text>AND</text>
-			<x>1123.0</x>
-			<y>725.0</y>
+			<x>1121.0</x>
+			<y>703.0</y>
 		</note>
 		<note>
 			<text>CT_S</text>
 			<x>1494.0</x>
-			<y>118.0</y>
+			<y>124.0</y>
 		</note>
 		<note>
 			<text>REF</text>
-			<x>1042.0</x>
-			<y>759.0</y>
+			<x>1071.0</x>
+			<y>762.0</y>
 		</note>
 		<note>
 			<text>CT_C</text>
 			<x>1428.0</x>
-			<y>255.0</y>
-		</note>
-		<note>
-			<text>FIM_ARQ</text>
-			<x>1551.0</x>
-			<y>184.0</y>
+			<y>261.0</y>
 		</note>
 		<note>
 			<text>DP_PONTOS</text>
-			<x>9.0</x>
-			<y>576.0</y>
+			<x>74.0</x>
+			<y>586.0</y>
 		</note>
 		<note>
 			<text>NOT</text>
-			<x>1188.0</x>
-			<y>684.0</y>
-		</note>
-		<note>
-			<text>OR_BIT</text>
-			<x>833.0</x>
-			<y>835.0</y>
+			<x>1150.0</x>
+			<y>655.0</y>
 		</note>
 		<note>
 			<text>VIRGULA</text>
-			<x>70.0</x>
-			<y>732.0</y>
+			<x>233.0</x>
+			<y>756.0</y>
+		</note>
+		<note>
+			<text>CT_C</text>
+			<x>1555.0</x>
+			<y>181.0</y>
 		</note>
 	</automaton>
 </structure>
