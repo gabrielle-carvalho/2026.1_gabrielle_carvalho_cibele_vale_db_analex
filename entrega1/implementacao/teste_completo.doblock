@@ -1,0 +1,93 @@
+// Teste Compreensivo - Analisador Lexico Do::Block
+// Este arquivo contem todas as palavras reservadas, operadores, tipos
+// de constantes e simbolos aceitos pelo analisador lexico.
+
+const int MAX_SIZE = 100
+const real PI = 3.14159
+const char TERM = '\0'
+
+block Funcao_Teste with int a, real b
+
+block main
+    // Declaracao de variaveis basicas
+    int contador = 0
+    real saldo = 1500.50
+    char inicial = 'D'
+    char quebra = '\n'
+    bool ativo = 1
+    
+    // Matrizes e Arrays
+    int vetor[MAX_SIZE]
+    real matriz[10][10]
+    char mensagem[] = "Bem-vindo ao Do::Block!"
+    char matriz_literais[2][20] = {"Um literal", "Outro literal"}
+
+    // Lendo dados
+    contador = getint()
+    saldo = getreal()
+    inicial = getchar()
+    
+    // Estruturas de decisao
+    if (contador > 10 && saldo >= 1000.0)
+        putchar('A')
+        putint(contador)
+    elseif (contador <= 5 || saldo != 0.0)
+        putchar('B')
+        putreal(saldo)
+    else
+        putchar('C')
+    endif
+
+    // Negacao logica e operador de diferenca
+    if (!(contador == 0))
+        contador = contador + 1
+    endif
+
+    // Estruturas de repeticao: while
+    while (contador < MAX_SIZE)
+        vetor[contador] = contador * 2 - 1
+        contador = contador + 1
+    endwhile
+
+    // Estruturas de repeticao: for/varying
+    int i
+    do
+        matriz[i][i] = 1.0 / (i + 1.0)
+    varying i from 0 to 9
+
+    int j
+    do
+        matriz[j][0] = 0.0
+    varying j from 9 downto 0
+
+    // Teste da palavra reservada for
+    for i = 0 to 10
+        contador = contador + 1
+    
+    // Operacoes com ponteiros/referencias
+    int ref_val = &contador
+
+    // Chamada de outro block
+    do Funcao_Teste with contador, saldo
+
+    // Teste de operadores diversos e agrupamentos
+    saldo = (saldo + 10.5) * 2.0 / 3.0
+    
+endblock
+
+block Funcao_Teste with int a, real b
+    // Escopo interno
+    if (a < 0)
+        goback
+    endif
+    
+    int vezes
+    do
+        a = a + 1
+    times vezes from 1 to 5
+
+    // Bloco com chaves (suportado pelo Lexer)
+    {
+        int escopo_local = a * 2
+    }
+endblock
