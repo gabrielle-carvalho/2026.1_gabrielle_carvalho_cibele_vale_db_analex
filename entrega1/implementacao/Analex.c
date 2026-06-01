@@ -8,7 +8,7 @@
 int contLinha = 1;
 
 void error(char msg[]) {
-    printf("Erro na linha %d: %s\n", contLinha, msg);
+    printf("Erro Lexico na linha %d: %s\n", contLinha, msg);
     exit(1);
 }
 
