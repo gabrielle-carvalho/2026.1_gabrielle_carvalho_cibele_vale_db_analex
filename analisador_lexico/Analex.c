@@ -6,9 +6,11 @@
 #include "Analex.h"
 
 int contLinha = 1;
+char tabelaLiterais[MAX_LITERAIS][TAM_MAX_LEXEMA];
+int contLiteral = 0;
 
 void error(char msg[]) {
-    printf("Erro na linha %d: %s\n", contLinha, msg);
+    printf("\nErro Lexico na linha %d: %s\n", contLinha, msg);
     exit(1);
 }
 
@@ -37,6 +39,10 @@ int palavra_reservada(char lexema[]) {
     if (strcmp(lexema, "putint") == 0 || strcmp(lexema, "PUTINT") == 0) return PUTINT;
     if (strcmp(lexema, "putreal") == 0 || strcmp(lexema, "PUTREAL") == 0) return PUTREAL;
     if (strcmp(lexema, "putchar") == 0 || strcmp(lexema, "PUTCHAR") == 0) return PUTCHAR;
+    if (strcmp(lexema, "int") == 0 || strcmp(lexema, "INT") == 0) return TIPO_INT;
+    if (strcmp(lexema, "real") == 0 || strcmp(lexema, "REAL") == 0) return TIPO_REAL;
+    if (strcmp(lexema, "char") == 0 || strcmp(lexema, "CHAR") == 0) return TIPO_CHAR;
+    if (strcmp(lexema, "bool") == 0 || strcmp(lexema, "BOOL") == 0) return TIPO_BOOL;
     
     return 0;
 
@@ -63,11 +69,18 @@ TOKEN AnaLex(FILE *fd) {
             return t;
         }
 
-        if (isalpha(c)) { // verifica se string consiste apenas em letras do alfabeto
+        if (isalpha(c) || c == '_') { // verifica se string consiste em letras ou sublinhado
             lexema[tamLex++] = c;
+            int temLetra = isalpha(c) ? 1 : 0;
+            int primeiroNaoSublinhadoEhDigito = 0;
+            
             while (true) {
                 c = fgetc(fd);
                 if (isalnum(c) || c == '_') { // verifica se é alfanum ou caracter
+                    if (!temLetra && isdigit(c)) {
+                        primeiroNaoSublinhadoEhDigito = 1;
+                    }
+                    if (isalpha(c)) temLetra = 1;
                     if (tamLex < TAM_MAX_LEXEMA - 1) lexema[tamLex++] = c;
                 } else {
                     ungetc(c, fd); // Devolve OUTRO*
@@ -75,6 +88,13 @@ TOKEN AnaLex(FILE *fd) {
                 }
             }
             lexema[tamLex] = '\0';
+            
+            if (primeiroNaoSublinhadoEhDigito) {
+                error("Identificador mal formatado (a primeira letra apos sublinhados nao pode ser um numero)!");
+            }
+            if (!temLetra) {
+                error("Identificador mal formatado (deve conter pelo menos uma letra)!");
+            }
             
             int codigoPR = palavra_reservada(lexema);
             if (codigoPR > 0) { //é palavra reservada
@@ -98,6 +118,8 @@ TOKEN AnaLex(FILE *fd) {
                 } else if (c == '.' && !ehReal) {
                     ehReal = true;
                     if (tamLex < TAM_MAX_LEXEMA - 1) lexema[tamLex++] = c;
+                } else if (isalpha(c) || c == '_') {
+                    error("Identificador invalido ou numero mal formatado (numero seguido de letra/sublinhado)!");
                 } else {
                     ungetc(c, fd);
                     break;
@@ -106,6 +128,9 @@ TOKEN AnaLex(FILE *fd) {
             lexema[tamLex] = '\0';
 
             if (ehReal) {
+                if (lexema[tamLex - 1] == '.') {
+                    error("Numero real mal formatado (faltam digitos apos o ponto)!");
+                }
                 t.cat = CT_R;
                 t.valReal = atof(lexema);
             } else {
@@ -194,11 +219,10 @@ TOKEN AnaLex(FILE *fd) {
                 c = fgetc(fd);
                 if (c == '|') {
                     t.cat = SN; t.codigo = OR_LOG; //caso o operador seja duplo (||)
+                    return t;
                 } else {
-                    ungetc(c, fd);
-                    t.cat = SN; t.codigo = OR_BIT; //caso o operador seja bitwise (|)
+                    error("Caractere inválido: esperado '|' após '|'");
                 }
-                return t;
 
                 case ':':
                 c = fgetc(fd);
@@ -213,24 +237,51 @@ TOKEN AnaLex(FILE *fd) {
 
             case '"':
                 tamLex = 0;
-                while ((c = fgetc(fd)) != '"' && c != EOF) {
-                    if (c == '\n') contLinha++;
+                while (true) {
+                    c = fgetc(fd);
+                    if (c == '"') {
+                        break;
+                    } else if (c == '\n') {
+                        error("String mal formatada (quebra de linha nao permitida)!");
+                    } else if (c == EOF) {
+                        error("String mal formatada (fim de arquivo inesperado)!");
+                    } else if (!isprint(c)) {
+                        error("String contem caractere nao imprimivel!");
+                    }
                     if (tamLex < TAM_MAX_LEXEMA - 1) lexema[tamLex++] = c;
                 }
                 lexema[tamLex] = '\0';
+                if (contLiteral>=MAX_LITERAIS){
+                    error("Erro: Tabela de literais cheia!");
+                }
+                strcpy(tabelaLiterais[contLiteral], lexema); // armazena string lida na tabela dos literais
+                t.valInt = contLiteral; // salva o indice da string
                 t.cat = CT_S;
-                strcpy(t.lexema, lexema);
+                contLiteral++; // incrementa o contador de literais
                 return t;
 
             case '\'': //apostrofo
                 c = fgetc(fd); // lê o caractere interno
+                if (c == '\\') {
+                    char esc = fgetc(fd);
+                    if (esc == 'n') {
+                        c = '\n';
+                    } else if (esc == '0') {
+                        c = '\0';
+                    } else {
+                        error("Constante de caractere mal formatada (escape invalido)!");
+                    }
+                } else if (!isprint(c) || c == '\'' || c == '\\') {
+                    error("Constante de caractere mal formatada ou invalida!");
+                }
+
                 char proximo = fgetc(fd);
                 if (proximo == '\'') {
                     t.cat = CT_C;
                     t.valInt = (int)c; // transferencia de valor para um codigo interno
                     return t; // se fechou termina a leitura
                 } else {
-                    error("Constante de caractere mal formatada!");
+                    error("Constante de caractere mal formatada (esperado apostrofo final)!");
                 }
                 break;
 
@@ -242,12 +293,21 @@ TOKEN AnaLex(FILE *fd) {
 
 
 
-int main() {
+int main( int argc, char *argv[]) {
     FILE *fd;
     TOKEN tk;
 
-    if ((fd = fopen("exemplo1.dat", "r")) == NULL)
-        error("Arquivo de entrada nao encontrado");
+    
+    if (argc < 2) {
+        // verifca se usuário passou o nome do arquivo (argumento)
+        printf("Erro: Uso correto: %s <nome_do_arquivo>\n", argv[0]);
+        exit(1);
+    }
+
+    if ((fd = fopen(argv[1], "r")) == NULL) {    //tenta abrir o arquivo passado
+        printf("Erro: Arquivo '%s' nao encontrado.\n", argv[1]);
+        exit(1);
+    }
 
     printf("LINHA %d: ", contLinha);
     int linhaAtual = 1;
@@ -277,7 +337,7 @@ int main() {
                 printf("<CT_C, '%c'> ", (char)tk.valInt);
                 break;
             case CT_S:
-                printf("<CT_S, \"%s\"> ", tk.lexema);
+                printf("<CT_S, indice_%d> ", tk.valInt);
                 break;
             case SN:
                 printf("<SN, codigo_%d> ", tk.codigo);

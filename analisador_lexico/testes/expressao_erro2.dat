@@ -1,0 +1,11 @@
+// outras expressoes que nao sao aceitas
+
+x = 10. 
+
+teste = 10
+resultado = 20
+salario_atual = 1500
+
+2nomeVariavel = 50
+salario$usuario = 1500
+

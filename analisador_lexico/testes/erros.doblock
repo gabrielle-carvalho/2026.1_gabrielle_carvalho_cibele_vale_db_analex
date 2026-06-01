@@ -1,0 +1,17 @@
+block main
+
+    // int 1_variavel = 10
+    // int ____ = 20
+
+    // real pi = 3.
+
+    // int preco = 100 $
+
+    // "Esta string vai
+    // dar erro"
+
+    char tab = '\t'
+    // char aspas_simples = 'A
+
+    // if (10 > 5 | 5 < 10) 
+endblock

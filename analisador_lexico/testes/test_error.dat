@@ -1,0 +1,16 @@
+// ID apenas com sublinhado
+_ = 10
+
+// ID com sublinhado seguido de numero
+_123 = 10
+
+// Caracter mal formatado
+'\a'
+
+// Caracter nao fechado
+'a
+
+// Outro caracter nao fechado
+'a
+
+2nomeVariavel = 50
