@@ -194,11 +194,10 @@ TOKEN AnaLex(FILE *fd) {
                 c = fgetc(fd);
                 if (c == '|') {
                     t.cat = SN; t.codigo = OR_LOG; //caso o operador seja duplo (||)
+                    return t;
                 } else {
-                    ungetc(c, fd);
-                    t.cat = SN; t.codigo = OR_BIT; //caso o operador seja bitwise (|)
+                    error("Caractere inválido: esperado '|' após '|'");
                 }
-                return t;
 
                 case ':':
                 c = fgetc(fd);
@@ -242,12 +241,21 @@ TOKEN AnaLex(FILE *fd) {
 
 
 
-int main() {
+int main( int argc, char *argv[]) {
     FILE *fd;
     TOKEN tk;
 
-    if ((fd = fopen("exemplo1.dat", "r")) == NULL)
-        error("Arquivo de entrada nao encontrado");
+    
+    if (argc < 2) {
+        // verifca se usuário passou o nome do arquivo (argumento)
+        printf("Erro: Uso correto: %s <nome_do_arquivo>\n", argv[0]);
+        exit(1);
+    }
+
+    if ((fd = fopen(argv[1], "r")) == NULL) {    //tenta abrir o arquivo passado
+        printf("Erro: Arquivo '%s' nao encontrado.\n", argv[1]);
+        exit(1);
+    }
 
     printf("LINHA %d: ", contLinha);
     int linhaAtual = 1;

@@ -1,0 +1,19 @@
+
+block main
+    fatorial = 1 
+    // a linha abaixo apresenta um erro dado o caractere invalido ';'
+    numero = 5;
+    status = "Calculando"
+
+    // O operador '|' abaixo nao é aceito
+    IF (fatorial > 100 | numero == 5)
+        PUTCHAR('S')
+    ELSE
+        PUTCHAR('N')
+    ENDIF
+
+    WHILE (numero > 0) DO
+        numero = numero - 1
+    ENDWHILE
+
+endblock
