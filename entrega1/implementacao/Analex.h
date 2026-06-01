@@ -15,7 +15,7 @@ enum TOKEN_CAT {
 
 enum SINAIS {
     ADICAO = 1, SUBTRACAO, MULTIPLIC, DIVISAO,
-    AND, OR_LOG, NOT, OR_BIT,          // sendo OR_LOG o operador duplo(||), e OR_BIT o operador bitwise (|)
+    AND, OR_LOG, NOT,          // sendo OR_LOG o operador duplo(||)
 
     IGUAL, DIFERENTE, MENOR_IGUAL, MENOR, MAIOR_IGUAL, MAIOR,
 

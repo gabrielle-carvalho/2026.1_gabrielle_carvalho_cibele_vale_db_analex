@@ -1,0 +1,41 @@
+// Teste de Estresse - Analisador Lexico Do::Block
+
+block main
+    // 1. Variaveis e declaracoes validas (Devem passar sem erros)
+    int __var_valida = 10
+    real PI = 3.14159
+    char quebra = '\n'
+    char texto[] = "Testando o analisador!"
+
+    // 2. ERRO: Identificador invalido (underscores sem letra logo apos)
+    int __123_invalido = 0
+
+    // 3. ERRO: Constante real malformada (sem digitos apos o ponto)
+    real erro_ponto = 15.
+    
+    int continuacao = 5 // O analisador deve recuperar a leitura aqui
+
+    // 4. ERRO: Caractere totalmente invalido para a linguagem
+    int preco = 100 $
+
+    // 5. ERRO: String nao terminada na mesma linha
+    char frase[] = "Esta string vai quebrar a linha antes de fechar
+    aqui"
+
+    // 6. ERRO: Sequencia de escape invalida em constante de caractere
+    // (A linguagem so aceita \n e \0)
+    char tab = '\t'
+
+    // 7. ERRO: Constante caractere sem fechamento
+    char letra = 'A
+
+    // 8. ERRO: Operador OU incompleto ('|' isolado)
+    if (PI > 3.0 | PI < 4.0)
+        preco = 200
+    endif
+
+    // 9. Teste de lexemas grudados (Maximal Munch e separacao correta)
+    // Nao deve gerar erro, o Lexer deve separar os tokens adequadamente.
+    if(__var_valida>=10)preco=0
+
+endblock
