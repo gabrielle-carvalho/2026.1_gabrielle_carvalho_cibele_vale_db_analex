@@ -1,0 +1,58 @@
+// TESTE COMPLETO DE SUCESSO - DO::BLOCK
+// Testa comentários, palavras reservadas, identificadores e tabelas
+
+block main
+    // Teste de tipos e palavras reservadas
+    int var_inteira = 100
+    real var_real = 3.1415
+    char var_char = 'A'
+    bool var_bool = 1
+
+    // Teste de escapes no char
+    char quebra = '\n'
+    char nulo = '\0'
+
+    // Teste da Tabela de Literais (Strings)
+    "Primeira string"
+    "Segunda string"
+    "Primeira string" // Repetida: deve gerar um novo índice (literais não verificam duplicação)
+
+    // Teste da Tabela de Simbolos (Variaveis)
+    var_inteira = 200 // Repetida: O analisador NÃO PODE criar um novo índice, deve devolver o mesmo.
+    _variavel_valida = 50
+
+    // Teste de todos os operadores relacionais e lógicos
+    if (var_inteira == 200 && var_real != 0.0)
+        var_bool = !(var_inteira > 100 || var_inteira < 50)
+        var_inteira = var_inteira >= 10 <= 20
+    elseif (var_char == 'B')
+    else
+    endif
+
+    // Teste de lacos e comandos estruturais
+    while (var_inteira > 0)
+        do 
+            putint(var_inteira)
+            getint()
+            putchar(var_char)
+            getchar()
+            putreal(var_real)
+            getreal()
+        varying var_inteira from 10 downto 0
+        
+        do varying var_inteira from 0 to 10
+        for 5 times
+    endwhile
+
+    // Arrays, matrizes e referencias
+    int vetor[10]
+    int matriz[10][10]
+    int &referencia :: var_inteira // Operador de referencia (&) e dois pontos (::)
+
+    // Operadores matematicos
+    var_inteira = (10 + 5) * 2 / 3 - 1
+
+    goback
+endblock
+
+block with

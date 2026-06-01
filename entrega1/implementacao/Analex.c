@@ -39,6 +39,10 @@ int palavra_reservada(char lexema[]) {
     if (strcmp(lexema, "putint") == 0 || strcmp(lexema, "PUTINT") == 0) return PUTINT;
     if (strcmp(lexema, "putreal") == 0 || strcmp(lexema, "PUTREAL") == 0) return PUTREAL;
     if (strcmp(lexema, "putchar") == 0 || strcmp(lexema, "PUTCHAR") == 0) return PUTCHAR;
+    if (strcmp(lexema, "int") == 0 || strcmp(lexema, "INT") == 0) return TIPO_INT;
+    if (strcmp(lexema, "real") == 0 || strcmp(lexema, "REAL") == 0) return TIPO_REAL;
+    if (strcmp(lexema, "char") == 0 || strcmp(lexema, "CHAR") == 0) return TIPO_CHAR;
+    if (strcmp(lexema, "bool") == 0 || strcmp(lexema, "BOOL") == 0) return TIPO_BOOL;
     
     return 0;
 
