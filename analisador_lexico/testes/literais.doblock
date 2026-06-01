@@ -1,0 +1,3 @@
+char texto1[] = "Primeira string"
+char texto2[] = "Segunda string"
+"Terceira string isolada" 

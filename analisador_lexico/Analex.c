@@ -6,6 +6,8 @@
 #include "Analex.h"
 
 int contLinha = 1;
+char tabelaLiterais[MAX_LITERAIS][TAM_MAX_LEXEMA];
+int contLiteral = 0;
 
 void error(char msg[]) {
     printf("\nErro Lexico na linha %d: %s\n", contLinha, msg);
@@ -37,6 +39,10 @@ int palavra_reservada(char lexema[]) {
     if (strcmp(lexema, "putint") == 0 || strcmp(lexema, "PUTINT") == 0) return PUTINT;
     if (strcmp(lexema, "putreal") == 0 || strcmp(lexema, "PUTREAL") == 0) return PUTREAL;
     if (strcmp(lexema, "putchar") == 0 || strcmp(lexema, "PUTCHAR") == 0) return PUTCHAR;
+    if (strcmp(lexema, "int") == 0 || strcmp(lexema, "INT") == 0) return TIPO_INT;
+    if (strcmp(lexema, "real") == 0 || strcmp(lexema, "REAL") == 0) return TIPO_REAL;
+    if (strcmp(lexema, "char") == 0 || strcmp(lexema, "CHAR") == 0) return TIPO_CHAR;
+    if (strcmp(lexema, "bool") == 0 || strcmp(lexema, "BOOL") == 0) return TIPO_BOOL;
     
     return 0;
 
@@ -66,10 +72,14 @@ TOKEN AnaLex(FILE *fd) {
         if (isalpha(c) || c == '_') { // verifica se string consiste em letras ou sublinhado
             lexema[tamLex++] = c;
             int temLetra = isalpha(c) ? 1 : 0;
+            int primeiroNaoSublinhadoEhDigito = 0;
             
             while (true) {
                 c = fgetc(fd);
                 if (isalnum(c) || c == '_') { // verifica se é alfanum ou caracter
+                    if (!temLetra && isdigit(c)) {
+                        primeiroNaoSublinhadoEhDigito = 1;
+                    }
                     if (isalpha(c)) temLetra = 1;
                     if (tamLex < TAM_MAX_LEXEMA - 1) lexema[tamLex++] = c;
                 } else {
@@ -79,6 +89,9 @@ TOKEN AnaLex(FILE *fd) {
             }
             lexema[tamLex] = '\0';
             
+            if (primeiroNaoSublinhadoEhDigito) {
+                error("Identificador mal formatado (a primeira letra apos sublinhados nao pode ser um numero)!");
+            }
             if (!temLetra) {
                 error("Identificador mal formatado (deve conter pelo menos uma letra)!");
             }
@@ -238,8 +251,13 @@ TOKEN AnaLex(FILE *fd) {
                     if (tamLex < TAM_MAX_LEXEMA - 1) lexema[tamLex++] = c;
                 }
                 lexema[tamLex] = '\0';
+                if (contLiteral>=MAX_LITERAIS){
+                    error("Erro: Tabela de literais cheia!");
+                }
+                strcpy(tabelaLiterais[contLiteral], lexema); // armazena string lida na tabela dos literais
+                t.valInt = contLiteral; // salva o indice da string
                 t.cat = CT_S;
-                strcpy(t.lexema, lexema);
+                contLiteral++; // incrementa o contador de literais
                 return t;
 
             case '\'': //apostrofo
@@ -319,7 +337,7 @@ int main( int argc, char *argv[]) {
                 printf("<CT_C, '%c'> ", (char)tk.valInt);
                 break;
             case CT_S:
-                printf("<CT_S, \"%s\"> ", tk.lexema);
+                printf("<CT_S, indice_%d> ", tk.valInt);
                 break;
             case SN:
                 printf("<SN, codigo_%d> ", tk.codigo);
