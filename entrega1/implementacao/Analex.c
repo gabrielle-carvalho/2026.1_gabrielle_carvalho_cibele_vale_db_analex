@@ -6,6 +6,8 @@
 #include "Analex.h"
 
 int contLinha = 1;
+char tabelaLiterais[MAX_LITERAIS][TAM_MAX_LEXEMA];
+int contLiteral = 0;
 
 void error(char msg[]) {
     printf("\nErro Lexico na linha %d: %s\n", contLinha, msg);
@@ -238,8 +240,13 @@ TOKEN AnaLex(FILE *fd) {
                     if (tamLex < TAM_MAX_LEXEMA - 1) lexema[tamLex++] = c;
                 }
                 lexema[tamLex] = '\0';
+                if (contLiteral>=MAX_LITERAIS){
+                    error("Erro: Tabela de literais cheia!");
+                }
+                strcpy(tabelaLiterais[contLiteral], lexema); // armazena string lida na tabela dos literais
+                t.valInt = contLiteral; // salva o indice da string
                 t.cat = CT_S;
-                strcpy(t.lexema, lexema);
+                contLiteral++; // incrementa o contador de literais
                 return t;
 
             case '\'': //apostrofo
@@ -319,7 +326,7 @@ int main( int argc, char *argv[]) {
                 printf("<CT_C, '%c'> ", (char)tk.valInt);
                 break;
             case CT_S:
-                printf("<CT_S, \"%s\"> ", tk.lexema);
+                printf("<CT_S, indice_%d> ", tk.valInt);
                 break;
             case SN:
                 printf("<SN, codigo_%d> ", tk.codigo);

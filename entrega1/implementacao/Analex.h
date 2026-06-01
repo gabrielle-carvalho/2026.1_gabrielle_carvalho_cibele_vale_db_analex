@@ -1,6 +1,7 @@
 #ifndef  ANALEX_DO_BLOCK
 #define  ANALEX_DO_BLOCK
 #define TAM_MAX_LEXEMA 100
+#define MAX_LITERAIS 500
 
 enum TOKEN_CAT {
     ID = 1,     // Identificadores e Palavras Reservadas
@@ -56,3 +57,5 @@ typedef
 /* Contador de linhas do código fonte */
 
 extern int contLinha;
+extern char tabelaLiterais[MAX_LITERAIS][TAM_MAX_LEXEMA];
+extern int contLiteral;
