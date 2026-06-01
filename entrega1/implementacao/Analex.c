@@ -72,10 +72,14 @@ TOKEN AnaLex(FILE *fd) {
         if (isalpha(c) || c == '_') { // verifica se string consiste em letras ou sublinhado
             lexema[tamLex++] = c;
             int temLetra = isalpha(c) ? 1 : 0;
+            int primeiroNaoSublinhadoEhDigito = 0;
             
             while (true) {
                 c = fgetc(fd);
                 if (isalnum(c) || c == '_') { // verifica se é alfanum ou caracter
+                    if (!temLetra && isdigit(c)) {
+                        primeiroNaoSublinhadoEhDigito = 1;
+                    }
                     if (isalpha(c)) temLetra = 1;
                     if (tamLex < TAM_MAX_LEXEMA - 1) lexema[tamLex++] = c;
                 } else {
@@ -85,6 +89,9 @@ TOKEN AnaLex(FILE *fd) {
             }
             lexema[tamLex] = '\0';
             
+            if (primeiroNaoSublinhadoEhDigito) {
+                error("Identificador mal formatado (a primeira letra apos sublinhados nao pode ser um numero)!");
+            }
             if (!temLetra) {
                 error("Identificador mal formatado (deve conter pelo menos uma letra)!");
             }
