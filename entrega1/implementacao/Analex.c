@@ -8,7 +8,7 @@
 int contLinha = 1;
 
 void error(char msg[]) {
-    printf("Erro Lexico na linha %d: %s\n", contLinha, msg);
+    printf("\nErro Lexico na linha %d: %s\n", contLinha, msg);
     exit(1);
 }
 
@@ -63,11 +63,14 @@ TOKEN AnaLex(FILE *fd) {
             return t;
         }
 
-        if (isalpha(c)) { // verifica se string consiste apenas em letras do alfabeto
+        if (isalpha(c) || c == '_') { // verifica se string consiste em letras ou sublinhado
             lexema[tamLex++] = c;
+            int temLetra = isalpha(c) ? 1 : 0;
+            
             while (true) {
                 c = fgetc(fd);
                 if (isalnum(c) || c == '_') { // verifica se é alfanum ou caracter
+                    if (isalpha(c)) temLetra = 1;
                     if (tamLex < TAM_MAX_LEXEMA - 1) lexema[tamLex++] = c;
                 } else {
                     ungetc(c, fd); // Devolve OUTRO*
@@ -75,6 +78,10 @@ TOKEN AnaLex(FILE *fd) {
                 }
             }
             lexema[tamLex] = '\0';
+            
+            if (!temLetra) {
+                error("Identificador mal formatado (deve conter pelo menos uma letra)!");
+            }
             
             int codigoPR = palavra_reservada(lexema);
             if (codigoPR > 0) { //é palavra reservada
@@ -98,6 +105,8 @@ TOKEN AnaLex(FILE *fd) {
                 } else if (c == '.' && !ehReal) {
                     ehReal = true;
                     if (tamLex < TAM_MAX_LEXEMA - 1) lexema[tamLex++] = c;
+                } else if (isalpha(c) || c == '_') {
+                    error("Identificador invalido ou numero mal formatado (numero seguido de letra/sublinhado)!");
                 } else {
                     ungetc(c, fd);
                     break;
@@ -106,6 +115,9 @@ TOKEN AnaLex(FILE *fd) {
             lexema[tamLex] = '\0';
 
             if (ehReal) {
+                if (lexema[tamLex - 1] == '.') {
+                    error("Numero real mal formatado (faltam digitos apos o ponto)!");
+                }
                 t.cat = CT_R;
                 t.valReal = atof(lexema);
             } else {
@@ -212,8 +224,17 @@ TOKEN AnaLex(FILE *fd) {
 
             case '"':
                 tamLex = 0;
-                while ((c = fgetc(fd)) != '"' && c != EOF) {
-                    if (c == '\n') contLinha++;
+                while (true) {
+                    c = fgetc(fd);
+                    if (c == '"') {
+                        break;
+                    } else if (c == '\n') {
+                        error("String mal formatada (quebra de linha nao permitida)!");
+                    } else if (c == EOF) {
+                        error("String mal formatada (fim de arquivo inesperado)!");
+                    } else if (!isprint(c)) {
+                        error("String contem caractere nao imprimivel!");
+                    }
                     if (tamLex < TAM_MAX_LEXEMA - 1) lexema[tamLex++] = c;
                 }
                 lexema[tamLex] = '\0';
@@ -223,13 +244,26 @@ TOKEN AnaLex(FILE *fd) {
 
             case '\'': //apostrofo
                 c = fgetc(fd); // lê o caractere interno
+                if (c == '\\') {
+                    char esc = fgetc(fd);
+                    if (esc == 'n') {
+                        c = '\n';
+                    } else if (esc == '0') {
+                        c = '\0';
+                    } else {
+                        error("Constante de caractere mal formatada (escape invalido)!");
+                    }
+                } else if (!isprint(c) || c == '\'' || c == '\\') {
+                    error("Constante de caractere mal formatada ou invalida!");
+                }
+
                 char proximo = fgetc(fd);
                 if (proximo == '\'') {
                     t.cat = CT_C;
                     t.valInt = (int)c; // transferencia de valor para um codigo interno
                     return t; // se fechou termina a leitura
                 } else {
-                    error("Constante de caractere mal formatada!");
+                    error("Constante de caractere mal formatada (esperado apostrofo final)!");
                 }
                 break;
 
